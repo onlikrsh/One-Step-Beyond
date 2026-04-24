@@ -106,13 +106,13 @@ export default function App() {
         <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-center perspective-[2500px]">
           
           <motion.div 
-            className="absolute top-[15vh] left-0 w-full text-center z-0 flex flex-col items-center px-4"
+            className="absolute top-[12vh] md:top-[15vh] left-0 w-full text-center z-0 flex flex-col items-center px-4"
             style={{ opacity: outerOpacity }}
           >
-            <div className="inline-block border border-[#141619]/15 bg-[#141619]/5 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest text-bp-lime mb-6 uppercase shadow-[0_0_20px_var(--color-bp-lime-glow)]">
+            <div className="inline-block border border-[#141619]/15 bg-[#141619]/5 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest text-bp-lime mb-6 uppercase shadow-[0_0_20px_var(--color-bp-lime-glow)] mt-4 md:mt-0">
               Next Generation Talent Engine
             </div>
-            <h1 className="text-[clamp(3rem,6vw,5rem)] font-bold tracking-tight mb-6 max-w-4xl leading-[1.05]">
+            <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-bold tracking-tight mb-4 md:mb-6 max-w-4xl leading-[1.05]">
               One Step Beyond. <br/>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-bp-lime to-bp-text">Hiring, Learning</span> & Opportunity.
             </h1>
@@ -195,7 +195,7 @@ export default function App() {
 
               {/* LAPTOP KEYBOARD BASE */}
               <motion.div 
-                 className="absolute top-full left-[-2.5%] w-[105%] aspect-[16/7] origin-top"
+                 className="absolute top-full left-0 w-full aspect-[16/7] origin-top"
                  style={{ opacity: baseOpacity, y: baseY, transformStyle: "preserve-3d" }}
               >
                  {/* Keyboard deck styled like a MacBook (Silver with black keyboard well) */}
@@ -227,7 +227,7 @@ export default function App() {
             ======================================= */}
         <section className="py-20 border-y border-[#141619]/10 bg-bp-surface">
           <p className="text-center text-sm font-bold tracking-widest text-bp-muted uppercase mb-10">Trusted By Industry Leaders</p>
-          <div className="flex justify-center gap-10 md:gap-20 flex-wrap opacity-50 max-w-6xl mx-auto px-6">
+          <div className="flex justify-center items-center gap-8 md:gap-20 flex-wrap opacity-50 max-w-6xl mx-auto px-6 w-full">
             {LOGOS.map((l, i) => (
               <div key={i} className="flex items-center gap-2 font-bold text-xl tracking-tighter grayscale hover:grayscale-0 transition-all duration-300">
                 <Globe size={24} /> {l}
@@ -254,20 +254,29 @@ export default function App() {
                 </div>
                 
                 {OSB_FEATURES.map((feat, idx) => (
-                  <div key={idx} className={`transition-all duration-500 cursor-pointer ${activeFeature === idx ? 'opacity-100 scale-100' : 'opacity-40 scale-95'}`}>
-                    <div className="flex items-start gap-6">
-                      <span className={`p-2 rounded-lg ${activeFeature === idx ? 'bg-bp-lime/20 text-bp-lime' : 'bg-[#141619]/5 text-bp-muted'}`}>{feat.icon}</span>
-                      <h3 className="text-2xl md:text-3xl font-bold mb-3">{feat.title}</h3>
+                  <div key={idx} className={`transition-all duration-500 cursor-pointer pb-6 ${activeFeature === idx ? 'opacity-100 scale-100' : 'opacity-40 scale-95'}`}>
+                    <div className="flex items-start gap-4 md:gap-6">
+                      <div className={`shrink-0 p-2 md:p-3 rounded-lg ${activeFeature === idx ? 'bg-bp-lime/20 text-bp-lime' : 'bg-[#141619]/5 text-bp-muted'}`}>
+                        {feat.icon}
+                      </div>
+                      <div className="flex flex-col flex-1 pt-1">
+                        <h3 className="text-xl md:text-3xl font-bold mb-2">{feat.title}</h3>
+                        <AnimatePresence>
+                          {activeFeature === idx && (
+                            <motion.div 
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
+                              exit={{ opacity: 0, height: 0 }}
+                              className="overflow-hidden"
+                            >
+                              <p className="text-bp-muted text-base md:text-lg leading-relaxed pb-2 pr-4">
+                                {feat.desc}
+                              </p>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     </div>
-                    {activeFeature === idx && (
-                      <motion.p 
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        className="text-bp-muted text-lg leading-relaxed ml-16"
-                      >
-                        {feat.desc}
-                      </motion.p>
-                    )}
                   </div>
                 ))}
               </div>
@@ -316,11 +325,11 @@ export default function App() {
         {/* =======================================
             SECTION 4: INVESTORS
             ======================================= */}
-        <section id="investors" className="py-32 px-6 bg-bp-surface border-t border-[#141619]/10 relative overflow-hidden flex flex-col items-center justify-center">
+        <section id="investors" className="py-20 md:py-32 px-6 bg-bp-surface border-t border-[#141619]/10 relative overflow-hidden flex flex-col items-center justify-center scroll-mt-20">
           
-          <div className="text-center max-w-3xl mb-20 relative z-10">
+          <div className="text-center max-w-3xl mb-12 md:mb-20 relative z-10 mx-auto">
             <h2 className="text-bp-lime font-bold tracking-widest uppercase text-sm mb-4">Our Backers</h2>
-            <h3 className="text-4xl md:text-6xl font-black text-bp-text tracking-tighter leading-tight">
+            <h3 className="text-3xl md:text-5xl lg:text-6xl font-black text-bp-text tracking-tighter leading-tight">
               Backed by visionary investors and global industry leaders.
             </h3>
           </div>
@@ -393,15 +402,15 @@ export default function App() {
         {/* =======================================
             SECTION 5: GLOBAL PRESENCE & CONTACT
             ======================================= */}
-        <section id="contact" className="py-32 px-6 bg-bp-surface border-t border-[#141619]/10 relative overflow-hidden">
+        <section id="contact" className="py-20 md:py-32 px-6 bg-bp-surface border-t border-[#141619]/10 relative overflow-hidden scroll-mt-20">
           <div className="max-w-6xl mx-auto relative z-10">
             
-            <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-16 gap-4 md:gap-8">
               <div>
-                <h2 className="text-[5rem] md:text-[8rem] font-black text-transparent bg-clip-text bg-gradient-to-b from-bp-lime to-bp-text leading-none tracking-tighter">
+                <h2 className="text-6xl md:text-[8rem] font-black text-transparent bg-clip-text bg-gradient-to-b from-bp-lime to-bp-text leading-none tracking-tighter">
                   Global
                 </h2>
-                <p className="text-3xl font-bold mt-2">Presence & Contact</p>
+                <p className="text-2xl md:text-3xl font-bold mt-2">Presence & Contact</p>
               </div>
               <p className="text-bp-muted max-w-sm text-lg">We operate across borders, providing world-class talent and training solutions worldwide.</p>
             </div>
