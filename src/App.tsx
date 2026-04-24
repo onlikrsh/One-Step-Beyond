@@ -63,9 +63,8 @@ export default function App() {
       
       {/* NAVIGATION */}
       <nav className="fixed top-0 left-0 right-0 p-4 px-6 flex justify-between items-center z-50 bg-bp-bg/85 backdrop-blur-md border-b border-[#141619]/5">
-        <div className="font-bold text-xl flex items-center gap-2 tracking-tight">
-          <div className="w-6 h-6 bg-bp-lime rounded-sm flex items-center justify-center text-white font-black text-[10px]">ob</div>
-          OneStepB
+        <div className="font-bold text-xl flex items-center tracking-tight h-10 overflow-visible">
+          <img src="/logo.png" alt="One Step B" className="h-28 md:h-32 object-contain scale-[1.2] origin-left" />
         </div>
         <div className="hidden md:flex gap-8 text-sm font-medium text-bp-muted items-center">
           <a href="#" className="hover:text-bp-text transition-colors">Home</a>
@@ -146,11 +145,11 @@ export default function App() {
                     style={{ backfaceVisibility: "hidden" }}
                  >
                     <div className="flex justify-between items-center mb-8 border-b border-[#141619]/10 pb-4">
-                       <div className="flex items-center gap-3">
-                          <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                          <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                          <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                       </div>
+                        <div className="flex items-center gap-2">
+                           <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                           <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                           <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
                        <div className="text-xs text-bp-muted font-mono bg-[#141619]/5 px-3 py-1 rounded">OSB Dashboard v2.0</div>
                     </div>
 
@@ -188,10 +187,9 @@ export default function App() {
                     className="absolute inset-0 bg-gradient-to-b from-bp-surface to-bp-bg rounded-t-3xl border border-[#141619]/15 shadow-[inset_0_0_50px_rgba(0,0,0,0.1)] flex items-center justify-center"
                     style={{ transform: "rotateX(180deg)", backfaceVisibility: "hidden" }}
                  >
-                    <div className="text-bp-text/20 font-black text-6xl tracking-tighter flex items-center gap-4">
-                       <div className="w-16 h-16 bg-[#141619]/10 rounded-xl flex items-center justify-center text-bp-text/30 text-2xl">ob</div>
-                       OneStepB
-                    </div>
+                     <div className="opacity-20 flex items-center justify-center w-full h-full">
+                        <img src="/logo.png" alt="One Step B" className="h-48 md:h-64 object-contain scale-[1.5]" />
+                     </div>
                  </div>
               </motion.div>
 
@@ -502,12 +500,11 @@ export default function App() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-20">
               
               <div className="md:col-span-4">
-                <div className="font-bold text-2xl flex items-center gap-2 tracking-tight mb-6 text-bp-text">
-                  <div className="w-8 h-8 bg-bp-lime rounded flex items-center justify-center text-white font-black text-xs">ob</div>
-                  OneStepB
+                <div className="mb-12 h-16 overflow-visible">
+                  <img src="/logo.png" alt="One Step B" className="h-28 md:h-36 object-contain scale-[1.2] origin-left" />
                 </div>
                 <p className="text-bp-muted text-sm leading-relaxed mb-6 max-w-xs">
-                  Next-generation talent acquisition and training, powering the future of the financial industry.
+                  Next-generation talent acquisition and training-all under one unified mission.
                 </p>
                 <div className="space-y-2">
                   <a href="mailto:hr@onestepb.com" className="text-sm text-bp-text hover:text-bp-lime transition-colors block font-medium">hr@onestepb.com</a>
@@ -543,7 +540,7 @@ export default function App() {
             </div>
 
             <div className="border-t border-[#141619]/15 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-bp-muted text-sm">© 2024 OneStepB. All rights reserved.</p>
+              <p className="text-bp-muted text-sm">© 2026 OneStepB. All rights reserved.</p>
               <div className="flex gap-4">
                 <div className="w-8 h-8 rounded-full bg-[#141619]/5 flex items-center justify-center text-bp-muted hover:text-bp-text transition-colors cursor-pointer"><Globe size={14} /></div>
               </div>
